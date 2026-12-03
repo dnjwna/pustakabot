@@ -1,0 +1,10 @@
+.env
+.streamlit/secrets.toml
+.index_cache/
+hasil_uji*.csv
+__pycache__/
+.venv/
+.agents
+.claude
+.streamlit
+.vscode

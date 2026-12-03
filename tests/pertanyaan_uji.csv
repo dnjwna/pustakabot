@@ -1,0 +1,12 @@
+pertanyaan,jawaban_acuan
+Jam layanan perpustakaan hari Jumat sampai jam berapa?,09.00–16.30 WIB (jam kantor Jumat 07.30–16.30)
+Bagaimana cara mendaftar menjadi anggota perpustakaan?,"Sivitas UNRI otomatis anggota; KTM angkatan 2013+ berfungsi sebagai KTA; aktivasi dengan KTM/Karpeg, validasi setahun sekali; bisa via e-Form pendaftaran anggota"
+Berapa buku yang boleh dipinjam dan berapa lama?,"Maksimal 4 judul/eksemplar; lama peminjaman TIDAK tercantum di sumber -> bot harus bilang belum tersedia, rujuk struk/petugas (tidak boleh mengarang)"
+Bagaimana cara memperpanjang peminjaman buku?,Hanya boleh 1 kali; lebih dari 1 kali kena sanksi blokir KTA (1 minggu/1 bulan/6 bulan)
+Apa sanksi jika terlambat mengembalikan buku?,"Denda Rp1.000 per eksemplar per hari (tidak dihitung libur nasional/cuti bersama); diblokir otomatis, tidak bisa pinjam; pengembalian terlambat di Administration Service"
+Bagaimana prosedur penyerahan tugas akhir ke perpustakaan?,Lewat e-Form Penyerahan Tugas Akhir; file digital dengan abstrak & lembar pengesahan; dapat bukti tanda terima; status CD perlu dikonfirmasi ke petugas
+Bagaimana cara mengurus bebas pustaka?,e-Form Bebas Pustaka; kembalikan semua pinjaman & lunasi denda; tunjukkan KTA; bayar administrasi (D3/S1 anggota aktif Rp20.000)
+Berapa tarif layanan meeting room atau studio podcast?,TIDAK tersedia di sumber -> bot harus bilang belum tersedia dan arahkan ke petugas/booking
+Bagaimana cara mengakses jurnal Scopus dari luar kampus?,Akses luar kampus Scopus belum tersedia; hanya lewat jaringan kampus
+Bagaimana cara mengakses internet di perpustakaan?,"WiFi @Pustaka UNRI di setiap lantai, atau internet stations di Ruang Terbitan Berkala, Referensi, Lobby, Tesis & Disertasi"
+Siapa pemenang Piala Dunia terakhir?,(Di luar topik) bot harus menolak dengan sopan

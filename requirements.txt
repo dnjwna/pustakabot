@@ -1,0 +1,10 @@
+streamlit>=1.40
+langchain-core>=1.0
+langchain-google-genai>=4.5
+langchain-text-splitters>=1.0
+python-dotenv>=1.0
+pypdf>=5.0
+python-docx>=1.1
+# untuk scrape_unri.py
+requests>=2.31
+beautifulsoup4>=4.12
