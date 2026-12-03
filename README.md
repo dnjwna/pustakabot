@@ -35,7 +35,7 @@ Sumber data diambil dari menu Panduan di https://lib.unri.ac.id/#panduan.
 
 ```bash
 python scrape_unri.py --dry-run   # cek dulu hasil ekstraksi
-python scrape_unri.py             # simpan ke sumber_mentah/unri/, dokumen CONTOH dipindah ke arsip_contoh/
+python scrape_unri.py             # simpan ke sumber_mentah/unri/
 ```
 
 Halaman berstatus `PERIKSA` biasanya berisi infografis (gambar) sehingga teksnya tidak terbaca;
@@ -44,9 +44,8 @@ Daftar halaman ada di `PAGES` dalam `scrape_unri.py`.
 
 ## Mengganti dokumen (manual)
 
-1. Hapus `knowledge/CONTOH_panduan_layanan_perpustakaan.md` (isinya **fiktif**).
-2. Masukkan dokumen resmi perpustakaan ke `knowledge/`.
-3. Jalankan ulang aplikasi; indeks dibangun ulang otomatis bila isi folder berubah (cache di `.index_cache/`).
+1. Masukkan dokumen resmi perpustakaan ke `knowledge/`.
+2. Jalankan ulang aplikasi; indeks dibangun ulang otomatis bila isi folder berubah (cache di `.index_cache/`).
 
 PDF hasil scan tidak punya lapisan teks; aplikasi menampilkan peringatan di sidebar. Lakukan OCR dulu atau ketik ulang bagian pentingnya ke file `.md`.
 

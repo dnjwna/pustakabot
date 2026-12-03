@@ -13,14 +13,12 @@ Setelah selesai:
   - Baca ringkasan di terminal. Halaman berstatus "PERIKSA" perlu dicek manual
     (teks terlalu pendek, biasanya karena panduannya berupa gambar/infografis).
   - Buka sumber_mentah/unri/*.md dan pastikan isinya benar sebelum dipakai uji coba.
-  - Dokumen CONTOH (fiktif) dipindah otomatis ke arsip_contoh/ supaya tidak tercampur.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
 import re
-import shutil
 import sys
 import time
 from dataclasses import dataclass
@@ -34,7 +32,6 @@ from bs4 import BeautifulSoup, Tag
 BASE_URL = "https://lib.unri.ac.id"
 BASE_DIR = Path(__file__).resolve().parent
 OUT_DIR = BASE_DIR / "sumber_mentah" / "unri"  # bahan mentah; yang dipakai bot: knowledge/perpustakaan_unri.md
-ARCHIVE_DIR = BASE_DIR / "arsip_contoh"
 USER_AGENT = "PustakaBot-UAS-SainsData/1.0 (tugas kuliah; membaca halaman panduan publik)"
 DELAY_SECONDS = 1.5          # jeda antar request agar sopan ke server perpustakaan
 TIMEOUT_SECONDS = 20
@@ -301,15 +298,6 @@ def scrape_jam_layanan(session, dry_run) -> Result:
     return Result("jam_layanan", url, "OK", len(text), note="dari beranda")
 
 
-def archive_sample_docs() -> list[str]:
-    moved = []
-    for path in (BASE_DIR / "knowledge").glob("CONTOH_*"):
-        ARCHIVE_DIR.mkdir(exist_ok=True)
-        shutil.move(str(path), ARCHIVE_DIR / path.name)
-        moved.append(path.name)
-    return moved
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Scrape panduan Perpustakaan UNRI ke sumber_mentah/unri/")
     parser.add_argument("--dry-run", action="store_true", help="tampilkan hasil tanpa menulis file")
@@ -337,9 +325,6 @@ def main() -> int:
     if args.dry_run:
         print("Mode --dry-run: tidak ada file yang ditulis.")
     elif ok:
-        moved = archive_sample_docs()
-        if moved:
-            print(f"Dokumen contoh dipindah ke {ARCHIVE_DIR.name}/: {', '.join(moved)}")
         print(f"Hasil ada di {OUT_DIR.relative_to(BASE_DIR)}/. Periksa isinya, lalu jalankan ulang aplikasi.")
     return 0 if ok else 1
 

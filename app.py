@@ -112,12 +112,6 @@ def render_meta(meta: dict) -> None:
 with st.sidebar:
     st.subheader("Basis pengetahuan", icon=":material/library_books:")
     st.markdown(f":green-badge[{len(kb.files)} dokumen] :gray-badge[{kb.n_chunks} potongan teks]")
-    if kb.sample_files:
-        st.warning(
-            "Ganti dengan dokumen resmi perpustakaan sebelum uji coba ke pengguna.",
-            title="Masih memakai dokumen CONTOH (fiktif)",
-            icon=":material/warning:",
-        )
     with st.expander("Daftar dokumen", icon=":material/folder_open:"):
         for f in kb.files:
             st.caption(f":material/description: {f}")

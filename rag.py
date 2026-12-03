@@ -38,7 +38,6 @@ DEFAULT_EMBED_MODEL = "models/gemini-embedding-001"
 DEFAULT_THINKING_LEVEL = "minimal"  # Gemini 3.x: minimal/low/medium/high; "" = default model
 
 SUPPORTED_EXT = {".pdf", ".md", ".txt", ".docx"}
-SAMPLE_PREFIX = "CONTOH_"      # file berawalan ini = dokumen contoh/fiktif
 CHUNK_SIZE = 800               # karakter per potongan
 CHUNK_OVERLAP = 150            # tumpang-tindih antar potongan agar kalimat tidak terpotong
 TOP_K = 4                      # jumlah potongan yang dikirim ke model
@@ -78,10 +77,6 @@ class KnowledgeBase:
     files: list[str] = field(default_factory=list)
     n_chunks: int = 0
     issues: list[str] = field(default_factory=list)   # peringatan kualitas data
-
-    @property
-    def sample_files(self) -> list[str]:
-        return [f for f in self.files if Path(f).name.startswith(SAMPLE_PREFIX)]
 
 
 # ---------------------------------------------------------------------------
@@ -235,8 +230,7 @@ def build_knowledge_base(
 
 
 def _is_rate_limited(exc: Exception) -> bool:
-    msg = str(exc)
-    return "429" in msg or "RESOURCE_EXHAUSTED" in msg
+    return "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc)
 
 
 def _add_in_batches(store: InMemoryVectorStore, chunks: list[Document]) -> None:
@@ -257,7 +251,6 @@ def _add_in_batches(store: InMemoryVectorStore, chunks: list[Document]) -> None:
                 wait = 15 * (attempt + 1)
                 log.warning("Batas API embedding tercapai, menunggu %s detik (batch %s)", wait, start // EMBED_BATCH_SIZE + 1)
                 time.sleep(wait)
-        log.info("Embedding %s/%s potongan", min(start + EMBED_BATCH_SIZE, total), total)
 
 
 # ---------------------------------------------------------------------------
@@ -327,9 +320,9 @@ def make_embeddings(api_key: str, model: str = DEFAULT_EMBED_MODEL) -> Embedding
 
 
 def friendly_error(exc: Exception) -> str:
-    msg = str(exc)
-    if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+    if _is_rate_limited(exc):
         return "Kuota API Gemini sedang habis. Coba lagi beberapa saat lagi."
+    msg = str(exc)
     if "API key" in msg or "API_KEY" in msg or "401" in msg or "403" in msg:
         return "API key Gemini tidak valid atau tidak punya akses ke model ini. Periksa file .env."
     if "404" in msg or "not found" in msg.lower():

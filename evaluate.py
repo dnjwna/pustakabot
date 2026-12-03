@@ -35,6 +35,12 @@ BASE_DIR = Path(__file__).resolve().parent
 
 TARGET_AKURASI = 0.80
 TARGET_WAKTU = 10.0  # detik
+
+
+def fmt(seconds: float | None) -> str:
+    return f"{seconds:.2f}" if seconds is not None else ""
+
+
 TIMING_COLUMNS = [
     ("waktu_retrieval", "Retrieval"),
     ("waktu_kata_pertama", "Kata pertama"),
@@ -81,8 +87,6 @@ def run_test(input_path: Path, output_path: Path, delay: float) -> int:
     if kb.store is None:
         print("Folder knowledge/ kosong atau tidak terbaca.", file=sys.stderr)
         return 1
-    if kb.sample_files:
-        print("PERINGATAN: masih memakai dokumen CONTOH (fiktif).", file=sys.stderr)
     llm = rag.make_llm(api_key, chat_model, os.getenv("GEMINI_THINKING_LEVEL", rag.DEFAULT_THINKING_LEVEL))
 
     fields = ["no", "pertanyaan", "jawaban_acuan", "jawaban_bot", "sumber",
@@ -111,10 +115,6 @@ def run_test(input_path: Path, output_path: Path, delay: float) -> int:
             except Exception as exc:
                 answer = f"ERROR ({stage}): {rag.friendly_error(exc)}"
             end = time.perf_counter()
-
-            def fmt(seconds: float | None) -> str:
-                return f"{seconds:.2f}" if seconds is not None else ""
-
             result = {
                 "no": no,
                 "pertanyaan": question,
