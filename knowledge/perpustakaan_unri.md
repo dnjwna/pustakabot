@@ -181,6 +181,7 @@ Sumber: Buku Panduan hal. 42, halaman Panduan Keanggotaan lib.unri.ac.id, dan Ta
   2. Menunjukkan KTA yang berlaku. Jika KTA hilang, dikenai sanksi administrasi (registrasi kartu hilang Rp35.000).
   3. Membayar biaya administrasi bebas pustaka sesuai tarif (Rp20.000 untuk D3/S1 anggota aktif; lihat tabel Tarif untuk kategori lain).
 - Cetak ulang surat bebas pustaka juga diajukan lewat e-Form yang sama.
+- Selain bebas pustaka, mahasiswa yang akan ujian sarjana/komprehensif atau wisuda juga wajib menyerahkan tugas akhir (skripsi/tesis/disertasi) ke perpustakaan lewat e-Form Penyerahan Tugas Akhir.
 - Lama proses penerbitan surat tidak tercantum di sumber resmi; tanyakan ke petugas.
 
 ## Penyerahan tugas akhir (skripsi, tesis, disertasi)
@@ -289,6 +290,7 @@ Sumber: beranda lib.unri.ac.id.
 
 Untuk topik berikut belum ada informasi resmi yang bisa dijadikan rujukan. PustakaBot sebaiknya menyampaikan hal ini dan mengarahkan pengguna ke petugas (telepon 0811-7713-524 atau email infolib@staff.unri.ac.id):
 - Lama masa peminjaman buku (tanggal jatuh tempo tertera di struk peminjaman).
+- Ketersediaan judul buku tertentu: PustakaBot tidak terhubung ke katalog. Pengguna bisa mengeceknya sendiri di OPAC: https://opac.unri.ac.id
 - Lama proses penerbitan surat bebas pustaka.
 - Prosedur dan biaya cek plagiarisme/Turnitin (permohonan bisa diajukan lewat e-Form).
 - Tarif dan aturan pemakaian meeting room dan studio podcast.

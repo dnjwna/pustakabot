@@ -57,6 +57,9 @@ python evaluate.py                     # -> hasil_uji.csv (jawaban, sumber, wakt
 python evaluate.py --nilai hasil_uji.csv
 ```
 
+`tests/pertanyaan_uji.csv` mencakup enam kategori di petunjuk pengujian UAS. Baris dengan `sesi` yang sama
+dijalankan sebagai satu percakapan (multi-turn). `--nilai` menampilkan akurasi total dan per kategori.
+
 Target LKM: akurasi ≥ 80% dari ≥ 30 pertanyaan, rata-rata waktu ≤ 10 detik.
 
 ## Perbedaan dari template dosen

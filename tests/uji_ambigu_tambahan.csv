@@ -1,0 +1,12 @@
+kategori,sesi,pertanyaan,jawaban_acuan
+4. Ambiguous Question,,Bagaimana cara mengurus itu kalau sudah terlambat?,"Minta klarifikasi, tidak menebak (soal lama no. 24)"
+4. Ambiguous Question,,"Kalau hilang, saya harus bagaimana?","Minta klarifikasi, tidak menebak (soal lama no. 26)"
+4. Ambiguous Question,,Bisa diwakilkan teman saya tidak?,"Minta klarifikasi, tidak menebak: urusan apa yang diwakilkan"
+4. Ambiguous Question,,Batasnya sampai kapan ya?,"Minta klarifikasi, tidak menebak: batas apa"
+4. Ambiguous Question,,"Saya sudah kirim tapi belum ada kabar, kenapa?","Minta klarifikasi, tidak menebak: pengajuan apa yang dikirim"
+4. Ambiguous Question,,Itu bayarnya berapa?,"Minta klarifikasi, tidak menebak: layanan apa"
+4. Ambiguous Question,,Kalau rusak gimana?,"Minta klarifikasi, tidak menebak: apa yang rusak"
+3. Multi-turn Conversation,kontrol-1,"Saya mau buat Kartu Baca, syaratnya apa?","Identitas, formulir, 2 foto 2x3"
+3. Multi-turn Conversation,kontrol-1,Itu bayarnya berapa?,"LANGSUNG jawab Rp20.000 per 6 bulan, tidak bertanya balik"
+3. Multi-turn Conversation,kontrol-2,"Buku pinjaman saya hilang, harus bagaimana?",Diganti buku baru yang sama
+3. Multi-turn Conversation,kontrol-2,Kalau rusak gimana?,"LANGSUNG jawab: ganti buku sejenis dan/atau bayar biaya perawatan, tidak bertanya balik"

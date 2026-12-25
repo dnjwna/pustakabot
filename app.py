@@ -23,7 +23,7 @@ import rag
 BASE_DIR = Path(__file__).resolve().parent
 KNOWLEDGE_DIR = BASE_DIR / "knowledge"
 CACHE_DIR = BASE_DIR / ".index_cache"
-load_dotenv(BASE_DIR / ".env")  # menggantikan parser .env manual di template (aman bila file tidak ada)
+load_dotenv(BASE_DIR / ".env")
 
 QUICK_PROMPTS = [  # (ikon Material, pertanyaan)
     (":material/schedule:", "Jam layanan perpustakaan kapan saja?"),
@@ -37,7 +37,6 @@ AVATAR = {"user": ":material/person:", "assistant": ":material/local_library:"}
 FALLBACK_ANSWER = "Maaf, saya belum bisa menjawab pertanyaan itu. Silakan hubungi petugas perpustakaan."
 
 
-# ponytail: Streamlit menyalin secret level-atas (secrets.toml / Streamlit Cloud) ke os.environ
 API_KEY = os.getenv("GEMINI_API_KEY")
 CHAT_MODEL = os.getenv("GEMINI_MODEL", rag.DEFAULT_CHAT_MODEL)
 EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", rag.DEFAULT_EMBED_MODEL)

@@ -7,15 +7,19 @@ Waktu dicatat per tahap agar sumber keterlambatan bisa dilacak:
   waktu_kata_pertama  dari awal sampai potongan jawaban pertama datang (yang dirasakan pengguna)
   waktu_llm           pemanggilan Gemini sampai jawaban selesai
   waktu_detik         total (retrieval + LLM)
-Kolom `benar` dikosongkan untuk dinilai manual (1 = sesuai dokumen, 0 = tidak).
-Setelah dinilai, jalankan dengan --nilai untuk menghitung akurasi.
+Kolom `benar` dikosongkan untuk dinilai manual (1 = sesuai perilaku yang diharapkan, 0 = tidak).
+Setelah dinilai, jalankan dengan --nilai untuk menghitung akurasi total dan per kategori.
 
 Cara pakai:
   python evaluate.py                                   # uji tests/pertanyaan_uji.csv -> hasil_uji.csv
   python evaluate.py --input soal.csv --output out.csv --delay 4
   python evaluate.py --nilai hasil_uji.csv             # hitung akurasi & rata-rata waktu
 
-Format CSV input: kolom `pertanyaan` (wajib) dan `jawaban_acuan` (opsional).
+Format CSV input: kolom `pertanyaan` (wajib), lalu opsional:
+  jawaban_acuan  jawaban atau perilaku yang diharapkan
+  kategori       kategori pengujian (6 kategori di petunjuk UAS)
+  sesi           baris dengan nama sesi sama dijalankan sebagai SATU percakapan (multi-turn);
+                 kosong = percakapan baru tanpa riwayat
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ import time
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 
 import rag
 
@@ -89,34 +94,47 @@ def run_test(input_path: Path, output_path: Path, delay: float) -> int:
         return 1
     llm = rag.make_llm(api_key, chat_model, os.getenv("GEMINI_THINKING_LEVEL", rag.DEFAULT_THINKING_LEVEL))
 
-    fields = ["no", "pertanyaan", "jawaban_acuan", "jawaban_bot", "sumber",
+    fields = ["no", "kategori", "sesi", "pertanyaan", "jawaban_acuan", "jawaban_bot", "sumber",
               *(col for col, _ in TIMING_COLUMNS), "benar"]
     results: list[dict] = []
+    histories: dict[str, list[BaseMessage]] = {}  # riwayat per sesi multi-turn
+    failed_sessions: set[str] = set()
     with output_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for no, row in enumerate(rows, 1):
             question = row["pertanyaan"].strip()
+            session = (row.get("sesi") or "").strip()
+            history = histories.setdefault(session, []) if session else []
             hits: list = []
             t_retrieved = t_first = None
             stage = "retrieval"
             start = time.perf_counter()
             try:
-                hits = kb.store.similarity_search_with_score(question, k=rag.TOP_K)
+                if session in failed_sessions:
+                    stage = "sesi"
+                    raise RuntimeError("putaran sebelumnya di sesi ini gagal, jadi riwayatnya tidak lengkap")
+                # riwayat ikut dipakai saat mencari dan menjawab, sama seperti di app.py
+                hits = kb.store.similarity_search_with_score(rag.build_search_query(history, question), k=rag.TOP_K)
                 t_retrieved = time.perf_counter()
                 stage = "llm"
-                messages = rag.build_messages([], question, [d for d, _ in hits])
+                messages = rag.build_messages(history, question, [d for d, _ in hits])
                 parts = []
                 for piece in rag.stream_answer(llm, messages):  # streaming, sama seperti di aplikasi
                     if t_first is None:
                         t_first = time.perf_counter()
                     parts.append(piece)
                 answer = "".join(parts)
+                history += [HumanMessage(content=question), AIMessage(content=answer)]
             except Exception as exc:
-                answer = f"ERROR ({stage}): {rag.friendly_error(exc)}"
+                answer = f"ERROR ({stage}): {exc if stage == 'sesi' else rag.friendly_error(exc)}"
+                if session:
+                    failed_sessions.add(session)
             end = time.perf_counter()
             result = {
                 "no": no,
+                "kategori": row.get("kategori") or "",
+                "sesi": session,
                 "pertanyaan": question,
                 "jawaban_acuan": row.get("jawaban_acuan", ""),
                 "jawaban_bot": answer,
@@ -153,6 +171,12 @@ def score(graded_path: Path) -> int:
     print(f"Dinilai           : {len(graded)} dari {len(rows)} pertanyaan")
     print(f"Akurasi           : {benar}/{len(graded)} = {akurasi:.1%}  "
           f"(target ≥ {TARGET_AKURASI:.0%}) -> {'TERCAPAI' if akurasi >= TARGET_AKURASI else 'BELUM'}")
+    categories = sorted({r.get("kategori") or "" for r in graded} - {""})
+    if categories:
+        print(f"\n{'Kategori':32} {'benar':>7} {'akurasi':>8}")
+        for cat in categories:
+            marks = [int(r["benar"]) for r in graded if r.get("kategori") == cat]
+            print(f"{cat:32} {f'{sum(marks)}/{len(marks)}':>7} {sum(marks) / len(marks):8.1%}")
     print_timing_summary(rows)  # CSV lama tanpa kolom per tahap tetap bisa dibaca (hanya Total)
     if len(graded) < 30:
         print("Catatan: target LKM minimal 30 pertanyaan uji.")

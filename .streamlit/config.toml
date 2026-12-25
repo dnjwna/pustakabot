@@ -1,0 +1,58 @@
+# Tema PustakaBot: "kertas & hijau pustaka" — tenang, akademik, mudah dibaca.
+# Diadaptasi dari template warm-editorial (skill developing-with-streamlit).
+# [theme.light] + [theme.dark] -> pengguna tetap bisa pilih light/dark di Settings.
+# Kontras (WCAG): teks 15:1 (light) / 14.6:1 (dark); label putih di tombol 8:1 / 5:1.
+
+[theme]
+font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 16
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseRadius = "medium"
+showSidebarBorder = false
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#1E5B45"
+backgroundColor = "#FAF8F3"
+secondaryBackgroundColor = "#F0ECE2"
+codeBackgroundColor = "#F0ECE2"
+textColor = "#1C2420"
+linkColor = "#1E5B45"
+borderColor = "#E2DCCF"
+codeTextColor = "#3A4540"
+greenColor = "#2F7A4F"
+grayColor = "#5F6661"
+
+[theme.dark]
+primaryColor = "#2F7D61"
+backgroundColor = "#121614"
+secondaryBackgroundColor = "#1C2220"
+codeBackgroundColor = "#1C2220"
+textColor = "#E8E6DF"
+linkColor = "#8FCDB0"
+borderColor = "#2C3430"
+codeTextColor = "#CFD6D1"
+greenColor = "#6DBB8E"
+grayColor = "#9AA39E"
+
+[theme.light.sidebar]
+backgroundColor = "#F3EFE6"
+secondaryBackgroundColor = "#E9E4D8"
+codeBackgroundColor = "#E9E4D8"
+textColor = "#1C2420"
+borderColor = "#DED7C8"
+primaryColor = "#1E5B45"
+linkColor = "#1E5B45"
+
+[theme.dark.sidebar]
+backgroundColor = "#161B19"
+secondaryBackgroundColor = "#202725"
+codeBackgroundColor = "#202725"
+textColor = "#E8E6DF"
+borderColor = "#2C3430"
+primaryColor = "#2F7D61"
+linkColor = "#8FCDB0"
